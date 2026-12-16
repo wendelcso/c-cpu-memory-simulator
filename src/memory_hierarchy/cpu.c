@@ -186,7 +186,8 @@ BlocoMemoria buscarNasMemorias(Endereco end, FILE *disco, Mem *ram, Mem *cache1,
     for(int i = 0; i < cache2->tamanhoMem; i++){
         // Se encontrar, salva o custo, o clock e o hit
         if(cache2->memoria[i].endBloco == end.endBloco){
-            cache2->memoria[i].custo = CUSTO_C2;
+            custo = CUSTO_C2;
+            cache2->memoria[i].custo = custo;
             cache2->memoria[i].clock = clock();
 
             // Indica onde foi encontrado
@@ -202,7 +203,8 @@ BlocoMemoria buscarNasMemorias(Endereco end, FILE *disco, Mem *ram, Mem *cache1,
     for(int i = 0; i < cache3->tamanhoMem; i++){
         // Se encontrar, salva o custo, o clock e o hit
         if(cache3->memoria[i].endBloco == end.endBloco){
-            cache3->memoria[i].custo = CUSTO_C3;
+            custo = CUSTO_C3;
+            cache3->memoria[i].custo = custo;
             cache3->memoria[i].clock = clock();
             cache3->memoria[i].cacheHit = 3;
 
@@ -216,12 +218,13 @@ BlocoMemoria buscarNasMemorias(Endereco end, FILE *disco, Mem *ram, Mem *cache1,
     for(int i = 0; i < ram->tamanhoMem; i++){
         // Se encontrar, salva o custo, o clock e o hit
         if(ram->memoria[i].endBloco == end.endBloco){
-            ram->memoria[i].custo = CUSTO_RAM;
+            custo = CUSTO_RAM;
+            ram->memoria[i].custo = custo;
             ram->memoria[i].clock = clock();
             ram->memoria[i].cacheHit = 4;
 
             int posMaisVelho = verificaMaisVelho(cache3);
-            return movRamtoCache3(posMaisVelho, end.endBloco, ram, cache1, cache2, cache3, custo, end);
+            return movRamtoCache3(posMaisVelho, i, ram, cache1, cache2, cache3, custo, end);
         }
     }
 
