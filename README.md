@@ -196,8 +196,6 @@ When `opcode == 2` occurs, `INTERRUPÇÃO IDENTIFICADA` is printed, the interrup
 ### Known Technical Limitations
 - **Compile-time configuration:** Cache sizes (`C1_TAM`, `C2_TAM`, `C3_TAM`), RAM size (`RAM_TAM`), instruction count (`QTD_INST`), and repetition probability (`PROB`) are `#define` macros in `src/memory_hierarchy/main.c` rather than CLI flags.
 - **Pass-by-value register updates:** `buscarNasMemorias()` returns `BlocoMemoria` by value (`reg3`), so arithmetic writes to `reg3.palavras[...]` and `reg3.atualizado = true` in `maquina()` modify a local copy rather than the cached slot in `cache1`.
-- **Promotion cost overwriting:** `buscarNasMemorias()` initializes `int custo = 0;` and passes it into `movCache2toCache1()`, `movCache3toCache2()`, and `movRamtoCache3()`, overwriting the `CUSTO_C2`, `CUSTO_C3`, and `CUSTO_RAM` values assigned prior to promotion.
-- **RAM hit indexing:** On a RAM hit (`cpu.c`), `movRamtoCache3()` receives `end.endBloco` instead of the matched RAM array index `i`, which assumes `ram->memoria[i].endBloco == i`.
 - **Evicted block write-back address:** `movDisktoRam()` calls `salvaBlocoDisco(disco, &ram->memoria[blocoMaisVelho], end)` using the incoming `end` instead of the evicted block's original `endBloco`, which can overwrite the requested disk block instead of the evicted one.
 - **Non-reentrant interrupt state:** `salvarDados()` and `guardarDados()` persist global counters in `data/dados.txt` instead of an in-memory context stack, and `tratadorDeInstrucao()` generates 100 instructions in `data/interrupcao.txt` while `leInstrucoes()` loads 20.
 - **Linear scans & coarse clock:** Cache/RAM lookups use $O(N)$ linear scans and `clock()` timestamps (which can tie within fast CPU bursts).
@@ -205,6 +203,5 @@ When `opcode == 2` occurs, `INTERRUPÇÃO IDENTIFICADA` is printed, the interrup
 
 ### Next Steps
 - Return `BlocoMemoria *` (or write back `reg3` to `cache1`) so modified words and `atualizado` flags persist through the hierarchy and write back cleanly to `ram->memoria[blocoMaisVelho].endBloco`.
-- Preserve `custo` across promotion swaps and pass the matched RAM index `i` to `movRamtoCache3()`.
 - Replace global counters and `data/dados.txt` with a context struct/stack passed to `maquina()` and accept cache sizes, `QTD_INST`, `PROB`, and input paths via `argc`/`argv`.
 - Replace `clock()` with a monotonic `uint64_t` access counter for deterministic LRU eviction and add a Makefile target for automated unit/regression tests.
