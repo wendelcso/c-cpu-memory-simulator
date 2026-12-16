@@ -1,0 +1,19 @@
+bin/
+build/
+*.o
+*.exe
+*.out
+exe
+exeval
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime-generated simulator files
+data/disco.dat
+data/dados.txt
+data/instructions.txt
+data/interrupcao.txt
