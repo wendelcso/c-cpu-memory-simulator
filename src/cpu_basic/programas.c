@@ -170,7 +170,6 @@ void programaPotencia(RAM *ram, CPU *cpu, int base, int expoente) {
     // Loop principal para calcular a potência
     for (int i = 0; i < expoente; i++) {
         // Inicializa um loop de multiplicação simulada (soma repetida)
-        int acumulador = lerRAM(ram, 0); // RAM[0] contém o resultado parcial
         int baseAtual = lerRAM(ram, 1); // RAM[1] contém a base
         escreverRAM(ram, 2, 0); // RAM[2] será usada para o resultado parcial da multiplicação
 
